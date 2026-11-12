@@ -1,0 +1,25 @@
+name = "vizing_adjacency"
+version = "0.1.0"
+defaultTargets = ["VizingAdjChallenge", "VizingAdjSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "ccjs_overfull"
+git = "https://github.com/jtraverso/overfull-critical-graphs"
+rev = "b85da9ac66e0fb8b9873a8bea0c057f78c9d186c"
+
+[[lean_lib]]
+name = "VizingAdjChallenge"
+roots = ["VizingAdjChallenge"]
+
+[[lean_lib]]
+name = "VizingAdjSolution"
+roots = ["VizingAdjSolution"]

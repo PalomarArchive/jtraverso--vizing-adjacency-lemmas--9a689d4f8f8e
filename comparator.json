@@ -1,0 +1,17 @@
+{
+  "challenge_module": "VizingAdjChallenge",
+  "solution_module": "VizingAdjSolution",
+  "theorem_names": [
+    "VizingAdj.vizing_adjacency_lemma",
+    "VizingAdj.critical_two_maxDegree_neighbours",
+    "VizingAdj.multifan_lemma",
+    "VizingAdj.kierstead_lemma"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

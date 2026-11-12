@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Vizing's adjacency lemma, the multifan lemma and Kierstead's lemma, as a standalone module"
+  description: >-
+    A thin wrapper that exposes, with Mathlib definitions only, the basic recolouring lemmas of
+    edge-colouring theory proved inside PALOMAR-2026-11-04-000009 (overfull-critical-graphs).
+    vizing_adjacency_lemma (Vizing 1965): if G is of class two (its line graph is not
+    Δ(G)-colourable) and G − xy is Δ(G)-edge-colourable, then x has at least Δ − d(y) + 1
+    neighbours of degree Δ other than y. critical_two_maxDegree_neighbours: every vertex of a
+    Δ-critical graph has at least two neighbours of degree Δ. multifan_lemma
+    (Stiebitz–Scheide–Toft–Favrholdt, Theorem 2.1): for a Δ(G)-colouring of G − x y₀ of a
+    class-two graph, a multifan at x is elementary and x is joined to every fan vertex by a path
+    coloured with any colour free at x and any colour free at that vertex. kierstead_lemma
+    (Kierstead 1984): a Kierstead path whose interior vertices y₂, …, y_{L−2} have degree below Δ
+    is elementary. Partial edge colourings are symmetric functions V → V → Option (Fin k); five
+    definitions (proper partial edge colouring, colouring of G − ab, free colour, multifan,
+    Kierstead path). The only new proof is the corollary (from Vizing's lemma) and the
+    translation to the colourings of the Vizing entry.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+repository:
+  role: "thin-wrapper"
+  substantive_formalization:
+    id: "https://github.com/jtraverso/overfull-critical-graphs"
+    revision: "b85da9ac66e0fb8b9873a8bea0c057f78c9d186c"
+
+sources:
+  - title: "Critical graphs with given chromatic class"
+    authors:
+      - "V. G. Vizing"
+    type: "paper"
+    location: "Diskretnyi Analiz 5 (1965), 9–17 (in Russian): Vizing's adjacency lemma."
+    relationship: "formalizes"
+    note: "Restated from PALOMAR-2026-11-04-000009 (Overfull.val)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the chromatic index of multigraphs without large triangles"
+    authors:
+      - "H. A. Kierstead"
+    id: "doi:10.1016/0095-8956(84)90022-4"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 36 (1984), 156–160: Lemma 2, with Δ colours as observed by L. Zhang (Graphs and Combinatorics 16 (2000))."
+    relationship: "formalizes"
+    note: "Restated from PALOMAR-2026-11-04-000009 (Overfull.kierstead_elementary)."
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+  - title: "Graph Edge Coloring: Vizing's Theorem and Goldberg's Conjecture"
+    authors:
+      - "Michael Stiebitz"
+      - "Diego Scheide"
+      - "Bjarne Toft"
+      - "Lene M. Favrholdt"
+    type: "book"
+    location: "Wiley, 2012: Theorem 2.1 (multifans)."
+    relationship: "formalizes"
+    note: "Restated from PALOMAR-2026-11-04-000009 (Overfull.multifan_elementary), where it is proved from scratch."
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-04-000009 v2 (jtraverso/overfull-critical-graphs @ b85da9a)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: Overfull.val, Overfull.multifan_elementary, Overfull.kierstead_elementary,
+      Overfull.exists_colMinus_of_colorable.
+  - id: "PALOMAR-2026-10-15-000004 v2 (jtraverso/vizing @ 33b2de8)"
+    relationship: "builds-on"
+    note: "Transitive dependency: the partial edge colourings LeanPool.Vizing.PEC and Kempe graphs."
+
+status:
+  scope: >-
+    Four restated or derived statements. Nothing beyond the dependency is claimed; the corollary
+    critical_two_maxDegree_neighbours is the only new argument (a class-two graph has an edge,
+    connectivity gives a neighbour y of x, then Vizing's lemma at xy).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the Challenge/Solution pair and the packaging under the author's direction. Checked
+        with a local build against the pinned dependency, a comparison of the elaborated
+        Challenge and Solution statements and definitions (pp.all), and #print axioms (Lean
+        v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about an hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Class two is "the line graph is not Δ(G)-colourable"; a colouring of G − ab is a proper
+    partial edge colouring (symmetric, supported on edges, proper at every vertex) colouring every
+    edge except ab; Kempe chains are paths of the relation "u ≠ v and uv is coloured α or β"
+    (Relation.ReflTransGen). Kierstead's lemma is stated for Δ(G) colours with interior vertices of
+    degree below Δ (the form used for critical graphs), not for k ≥ Δ + 1 colours.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the restated
+    definitions match those of the dependency field by field, and the proofs are direct
+    applications. Smallest case checked: odd cycles are Δ-critical and every vertex has exactly
+    two neighbours of degree Δ = 2. No independent human review has been performed.
+
+alignment:
+  namespace: "VizingAdj"
+  statements:
+    - {source: "Vizing 1965: adjacency lemma", lean: "VizingAdj.vizing_adjacency_lemma", module: "VizingAdjChallenge", status: "proved"}
+    - {source: "Corollary of Vizing's adjacency lemma for Δ-critical graphs", lean: "VizingAdj.critical_two_maxDegree_neighbours", module: "VizingAdjChallenge", status: "proved"}
+    - {source: "Stiebitz–Scheide–Toft–Favrholdt, Theorem 2.1 (multifan lemma)", lean: "VizingAdj.multifan_lemma", module: "VizingAdjChallenge", status: "proved"}
+    - {source: "Kierstead 1984, Lemma 2 (Δ colours)", lean: "VizingAdj.kierstead_lemma", module: "VizingAdjChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.
